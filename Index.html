@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню смаколиків</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f6f9f4, #e8f5e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.menu-card {
+    background: white;
+    width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    padding: 30px;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #2e7d32;
+}
+
+.menu-item {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: #f1f8e9;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background: #c8e6c9;
+}
+
+.price {
+    display: none;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #444;
+}
+
+.submenu {
+    display: none;
+    margin-top: 10px;
+    padding-left: 15px;
+}
+
+.submenu li {
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #1b5e20;
+    transition: 0.3s;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+/* 🔥 Підсвічування смаків */
+.submenu li:hover {
+    background-color: #2e7d32;
+    color: white;
+    transform: translateX(5px);
+}
+
+.description {
+    display: none;
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0 10px 10px;
+    font-style: italic;
+}
+
+.order-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #2e7d32;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background: #1b5e20;
+    transform: scale(1.03);
+}
+
+.order-message {
+    display: none;
+    margin-top: 15px;
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-card">
+<div class="menu-title">🍽 Меню смаколиків</div>
+
+<div class="menu-item" onclick="toggleJerky()">
+🥩 Джерки
+
+<div class="price" id="jerkyPrice">
+курка 90 грн/100 гр<br>
+свинина 100 грн/100 гр<br>
+телятина 150 грн/100 гр
+</div>
+
+<ul class="submenu" id="jerkyMenu">
+
+<li onclick="toggleDesc(event,'d1')">Солодка паприка</li>
+<div class="description" id="d1">Ніжний смак що чудово підійде для легкого перекусу</div>
+
+<li onclick="toggleDesc(event,'d2')">Часниковий рай</li>
+<div class="description" id="d2">Для любителів часникового смаку, те що потрібно до пінного</div>
+
+<li onclick="toggleDesc(event,'d3')">Пікантна паприка</li>
+<div class="description" id="d3">Пряна паприка з димними нотками</div>
+
+<li onclick="toggleDesc(event,'d4')">Вогняний перець</li>
+<div class="description" id="d4">Для любителів гострого</div>
+
+<li onclick="toggleDesc(event,'d5')">Медова гірчиця</li>
+<div class="description" id="d5">Ніжний смак солодкої гірчиці</div>
+
+<li onclick="toggleDesc(event,'d6')">Вишуканий кунжут</li>
+<div class="description" id="d6">Елегантний смак кунжута в поєднанні з перчинкою</div>
+
+<li onclick="toggleDesc(event,'d7')">Запальний теріякі</li>
+<div class="description" id="d7">Відчуй весь жар пустелі у себе в роті</div>
+
+<li onclick="toggleDesc(event,'d8')">Молочний шлях</li>
+<div class="description" id="d8">Ніжне мясо з яскравим часниковим смаком</div>
+
+<li onclick="toggleDesc(event,'d9')">Класичний</li>
+<div class="description" id="d9">Смак який ніколи не підводить</div>
+
+</ul>
+</div>
+
+<div class="menu-item" onclick="toggleMenu('fruits')">
+🍎 Сушені фрукти
+<ul class="submenu" id="fruits">
+<li>Сушені банани</li>
+<li>Сушені ківі</li>
+<li>Сушені персики</li>
+<li>Сушені яблука</li>
+</ul>
+</div>
+
+<div class="menu-item" onclick="toggleDev()">
+🍪 Інші смаколики
+<div class="description" id="dev">В розробці</div>
+</div>
+
+<button class="order-btn" onclick="toggleOrder()">🛒 Замовити</button>
+
+<div class="order-message" id="orderMsg">
+Для замовлення звоніть на номер телефону <strong>380683049677</strong><br>
+або пишіть в Telegram чи Viber на цей же номер.
+</div>
+
+</div>
+
+<script>
+function toggleJerky() {
+const price = document.getElementById("jerkyPrice");
+const menu = document.getElementById("jerkyMenu");
+const isVisible = menu.style.display === "block";
+price.style.display = isVisible ? "none" : "block";
+menu.style.display = isVisible ? "none" : "block";
+}
+
+function toggleDesc(event,id){
+event.stopPropagation();
+const desc=document.getElementById(id);
+desc.style.display = desc.style.display==="block"?"none":"block";
+}
+
+function toggleMenu(id){
+const el=document.getElementById(id);
+el.style.display = el.style.display==="block"?"none":"block";
+}
+
+function toggleDev(){
+const dev=document.getElementById("dev");
+dev.style.display = dev.style.display==="block"?"none":"block";
+}
+
+function toggleOrder(){
+const msg=document.getElementById("orderMsg");
+msg.style.display = msg.style.display==="block"?"none":"block";
+}
+</script>
+
+</body>
+</html>
